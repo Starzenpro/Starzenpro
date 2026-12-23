@@ -1,0 +1,113 @@
+const projects={
+ cargo:['CargoSense AI','Logistics','Extract shipping details, search a customs guide and check an invoice against its route average.','cargosense-ai'],
+ models:['ML model operations','MLOps','Classify an Iris sample and watch what happens when the input distribution shifts.','ml-model-deployment'],
+ telecom:['Telecom pipeline','Data engineering','Change a subscription, replay a load and inspect recurring revenue and quarantined records.','data-engineering-pipeline'],
+ payops:['PayOps Agent Mesh','Operations','Match a bank statement with a ledger and resolve an exception in the sample batch.','-PayOps-Agent-Mesh'],
+ fraud:['Transaction risk','Machine learning','Explore how a trained random forest scores a simulated card purchase.','ai-fraud-detector'],
+ banking:['Banking data quality','Platform engineering','Deduplicate transactions, join account records and repair two quality issues.','nedbank-de-challenge']
+};
+const $=id=>document.getElementById(id);
+function display(tag,value,detail,rows,heading='Breakdown'){
+ const box=$('results');box.replaceChildren();
+ for(const [type,text] of [['small',tag],['strong',value],['p',detail],['h2',heading]]){
+  const el=document.createElement(type);el.textContent=text;box.append(el)
+ }
+ for(const [k,v] of rows){
+  const r=document.createElement('div'),b=document.createElement('b');r.className='row';
+  b.textContent=v;r.append(String(k),b);box.append(r)
+ }
+}
+function number(label,id,value,min=0,max=1e6,step='any'){
+ return '<label>'+label+'<input required type="number" id="'+id+'" value="'+value+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>'
+}
+const num=k=>Number($(k).value);
+function form(fields,action,run,extra=''){
+ $('control').innerHTML='<form>'+fields+'<button>'+action+'</button></form>'+extra+'<button class="alt" id="reset">Reset example</button>';
+ $('control').querySelector('form').onsubmit=e=>{e.preventDefault();run()};
+ $('reset').onclick=render;run()
+}
+function forest(trees,x){
+ let sum;
+ for(let t of trees){
+  while(t.length===4)t=Math.fround(x[t[0]])<=t[1]?t[2]:t[3];
+  if(!sum)sum=t.map(()=>0);
+  t.forEach((v,i)=>sum[i]+=v/trees.length)
+ }
+ return sum
+}
+const pct=x=>(100*x).toFixed(1)+'%';
+const iris=x=>forest(data.iris,x);
+const cls=a=>a.indexOf(Math.max(...a));
+const counts=rows=>rows.reduce((a,r)=>{a[cls(iris(r))]++;return a},[0,0,0]);
+const ref=counts(data.rows);
+const demos={
+ fraud(){
+  form(number('Purchase amount (USD)','amount',1250)+number('Distance from home (km)','distance',650)+number('Purchase / median ratio','ratio',5)+'<p class="tip">Try setting all three values to 1. The online purchase uses a new retailer, no chip or PIN and a fixed 20 km since the last transaction.</p>','Score transaction',()=>{
+   let score=forest(data.fraud,[num('amount'),num('distance'),20,num('ratio'),0,0,0,1])[1];
+   display('Model score',pct(score),'Illustrative score from the exported model. Unsuitable for real payment decisions.',[['Risk band',score>=.8?'High':score>=.5?'Medium':'Low'],['Decision trees',data.fraud.length],['Synthetic training rows','6,000'],['High risk threshold','80%']],'Random forest')
+  })
+ },
+ models(){
+  form(['Sepal length','Sepal width','Petal length','Petal width'].map((l,i)=>number(l+' (cm)','f'+i,[5.1,3.5,1.4,.2][i],0,20)).join('')+'<label>Monitoring shift (cm)<output id="shiftVal">0</output><input id="shift" type="range" min="0" max="10" step=".1" value="0"></label><p class="tip">Move the slider to shift all 150 reference rows. The single prediction uses only the four measurements above.</p>','Predict and monitor',()=>{
+   const names=['Setosa','Versicolor','Virginica'],probs=iris([0,1,2,3].map(i=>num('f'+i))),shift=num('shift'),sample=data.rows.map(r=>r.map(v=>v+shift)),seen=counts(sample);
+   let dist=ref.reduce((s,v,i)=>s+Math.abs(v-seen[i]),0)/300;
+   let ks=Math.max(...[0,1,2,3].map(i=>Math.max(...data.rows.map(r=>data.rows.filter(x=>x[i]<=r[i]&&x[i]+shift>r[i]).length/150))));
+   display('Predicted species',names[cls(probs)],'Model v1 · '+data.iris.length+' decision trees. Compare baseline and shifted class counts below.',[...names.map((n,i)=>[n,ref[i]+' → '+seen[i]]),['Max feature KS distance',ks.toFixed(3)],['Feature drift ≥ 0.25',ks>=.25?'Detected':'Within range'],['Prediction shift (TV)',dist.toFixed(3)],['Prediction drift ≥ 0.20',dist>=.20?'Detected':'Within range']],'Monitoring window')
+  });$('shift').oninput=()=>{$('shiftVal').textContent=$('shift').value}
+ },
+ cargo(){
+  form('<label>Sample bill of lading<textarea id="doc" maxlength="1500">B/L Number: SYN-49281\nVessel: Pacific Cedar\nPort of Loading: Durban\nPort of Discharge: Rotterdam</textarea></label>'+number('Invoice amount','fee',1720)+number('Route average','avg',1000)+number('Standard deviation','sd',150,.01)+'<label>Search the customs playbook<input type="search" id="q" value="required documents" maxlength="80"></label>','Review shipment',()=>{
+   let z=(num('fee')-num('avg'))/num('sd'),keys=$('q').value.toLowerCase().match(/[a-z0-9]+/g)||[];
+   let docs=data.guide.split('\n\n').slice(1).map(t=>[t,keys.filter(k=>t.toLowerCase().includes(k)).length]).sort((a,b)=>b[1]-a[1]);
+   display('Invoice deviation',z.toFixed(2)+' σ',Math.abs(z)>2.5?'Review this invoice against the route baseline.':'Within the route threshold.', ['B/L Number','Vessel','Port of Loading','Port of Discharge'].map(k=>[k,$('doc').value.split('\n').find(l=>l.toLowerCase().startsWith(k.toLowerCase()+':'))?.slice(k.length+1).trim()||'Missing']),'Extracted fields');
+   const h=document.createElement('h2'),p=document.createElement('p');h.textContent='Customs playbook';p.textContent=docs[0][1]?docs[0][0]:'No matching passage. Try demurrage or inspection.';$('results').append(h,p)
+  })
+ },
+ payops(){
+  let reviewed=false;
+  function run(){
+   const l=new Map(data.ledger.map(x=>[x.reference,Number(x.amount)]));l.set('BATCH-4471',num('ledger'));
+   const issues=[];let count=0;
+   for(const r of data.bank){
+    const key=r.reference,v=l.get(key),gap=Math.round(r.amount*100)-Math.round(v*100);
+    if(v===undefined)issues.push([key,'Bank only']);else if(Math.abs(gap)>1)issues.push([key,'Δ $'+(gap/100).toFixed(2)]);else count++;
+    l.delete(key)
+   }
+   for(const key of l.keys())issues.push([key,'Ledger only']);
+   display('Matched references',count+' of '+(count+issues.length),issues.length+' exceptions · '+(reviewed?'Review recorded in this tab':'Awaiting sample review'),issues,'Exception queue');
+  }
+  form('<p>Compare eight bank entries with seven ledger entries by reference. The statement shows $2,310.55 for BATCH-4471.</p>'+number('Ledger amount for BATCH-4471 (USD)','ledger',2296.10,0,1e6,.01)+'<p class="tip">Correct the ledger amount and reconcile again. A difference of up to one cent is accepted.</p>','Reconcile batch',()=>{reviewed=false;run()},'<button id="review" class="alt">Mark exceptions reviewed</button>');
+  $('review').onclick=()=>{if($('ledger').reportValidity()){reviewed=true;run()}};$('ledger').oninput=()=>{$('review').disabled=true};$('control').querySelector('form').addEventListener('submit',()=>{$('review').disabled=false})
+ },
+ telecom(){
+  let runs=0;const table=new Map();
+  form(number('S001 monthly fee','fee',80.5,0,1e5,.01)+'<label>Service S004<select id="active"><option value="">Inactive</option><option value="1">Active</option></select></label><p>Replay the same seven records twice. Each service ID is updated in place. Activate S004 to add a customer.</p>','Run load',()=>{
+   runs++;const rows=data.subs.map(x=>({...x}));rows[0].monthly_fee=num('fee');rows[3].active=!!$('active').value;
+   const bad=[];for(const r of rows){
+    if(rows.filter(v=>v.service_id===r.service_id).length>1)bad.push([r.service_id+' · '+r.customer_id,'Duplicate ID']);
+    else if(r.monthly_fee<0)bad.push([r.service_id,'Negative fee']);else table.set(r.service_id,r)
+   }
+   const active=[...table.values()].filter(r=>r.active);
+   display('Monthly recurring revenue',active.reduce((s,r)=>s+r.monthly_fee,0).toFixed(2),'Synthetic units · '+runs+' load(s) this session',[['Stored subscriptions',table.size],['Active customers',new Set(active.map(r=>r.customer_id)).size],['Rejected rows',bad.length],...bad],'Load quality')
+  })
+ },
+ banking(){
+  form('<p>Five source rows include one duplicate, one missing account and one malformed date. Repair the records and rerun the stages.</p><label>Account for t2<select id="acct"><option>unknown</option><option>acc_001</option><option>acc_002</option></select></label><label>Date for t3<select id="date"><option>invalid</option><option>2025-01-04</option></select></label>','Run pipeline',()=>{
+   let tx=[...new Map(data.tx.map(r=>[r.transaction_id,{...r}])).values()];
+   tx[2].account_id=$('acct').value;tx[3].transaction_date=$('date').value;
+   let rows=tx.map(r=>[r.transaction_id,!data.accounts.some(a=>a.account_id===r.account_id)?'Orphaned account':r.transaction_date==='invalid'?'Invalid date':'Valid']);
+   display('Quality flags',rows.filter(r=>r[1]!=='Valid').length+' of '+rows.length,'Flagged rows remain available for review.',[['Bronze · source rows',data.tx.length],['Silver · unique IDs',tx.length],['Gold · transaction facts',rows.length],...rows],'Pipeline stages')
+  })
+ }
+};
+function render(){
+ let id=location.hash.slice(1),a=$('app');window.scrollTo(0,0);
+ if(!Object.hasOwn(projects,id)){
+  document.title='Katleho King Tsilete · Engineering demos';
+  a.innerHTML='<small>AI & platform engineering</small><h1>Engineering demos</h1><p>Explore six projects in your browser. Change the inputs and inspect the results. No account or installation needed.</p><div class="grid">'+Object.entries(projects).map(([key,[name,tag,desc]],i)=>'<a class="card" href="#'+key+'"><small>0'+(i+1)+' / '+tag+'</small><h2>'+name+'</h2><p>'+desc+'</p><span>Try demo ↗</span></a>').join('')+'</div>';return
+ }
+ let [name,tag,desc,repo]=projects[id];document.title=name+' · Katleho King Tsilete';
+ a.innerHTML='<div class="line"><a href="./">← All demos</a><a href="https://github.com/Starzenpro/'+repo+'">Project on GitHub ↗</a></div><small>'+tag+' / Browser demo</small><h1>'+name+'</h1><p>'+desc+'</p><div class="split"><article id="control"></article><section aria-live="polite" id="results"></section></div><p class="tip">Inputs stay in this tab. Use sample data only. This browser edition runs locally in JavaScript. The linked repository contains the full application and setup instructions.</p>';
+ demos[id]()
+}
+window.addEventListener('hashchange',render);render()
