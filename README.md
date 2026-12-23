@@ -6,21 +6,23 @@ I build AI applications and the platforms that run them. My projects cover docum
 
 At Nayabo Solutions, I’m interested in what happens after a model is trained. How do we deploy it, measure changes in its inputs and give people enough context to review a result?
 
+**[Explore all six live demos ↗](https://starzenpro.github.io/Starzenpro/)** · Runs in your browser with sample data. No sign-in required.
+
 ## AI engineering
 
-| Project | Try the demo |
-| --- | --- |
-| [CargoSense AI](https://github.com/Starzenpro/cargosense-ai) | Extract freight details, search logistics guidance and investigate an unusual invoice. |
-| [PayOps Agent Mesh](https://github.com/Starzenpro/-PayOps-Agent-Mesh) | Reconcile two synthetic ledgers, review exceptions and inspect the audit trail. |
-| [AI Fraud Detector](https://github.com/Starzenpro/ai-fraud-detector) | Change the inputs to a simulated purchase and see how a random forest responds. |
+| Project | What to explore | Live demo |
+| --- | --- | --- |
+| [CargoSense AI](https://github.com/Starzenpro/cargosense-ai) | Extract a bill of lading, search the customs playbook and check an invoice against a route baseline. | [Try demo ↗](https://starzenpro.github.io/Starzenpro/#cargo) |
+| [PayOps Agent Mesh](https://github.com/Starzenpro/-PayOps-Agent-Mesh) | Reconcile sample transactions, correct a ledger entry and review the remaining exceptions. | [Try demo ↗](https://starzenpro.github.io/Starzenpro/#payops) |
+| [AI Fraud Detector](https://github.com/Starzenpro/ai-fraud-detector) | Change purchase details and compare scores from the exported random forest. | [Try demo ↗](https://starzenpro.github.io/Starzenpro/#fraud) |
 
 ## Platform and data engineering
 
-| Project | Try the demo |
-| --- | --- |
-| [ML Model Deployment](https://github.com/Starzenpro/ml-model-deployment) | Train and register a model, serve predictions and compare two drift windows. |
-| [Telecom Data Pipeline](https://github.com/Starzenpro/data-engineering-pipeline) | Load PostgreSQL fixtures twice and check revenue, rejected records and execution history. |
-| [Banking Data Pipeline](https://github.com/Starzenpro/nedbank-de-challenge) | Follow Spark records from ingestion through quality checks to a dimensional model. |
+| Project | What to explore | Live demo |
+| --- | --- | --- |
+| [ML Model Deployment](https://github.com/Starzenpro/ml-model-deployment) | Classify an Iris sample and adjust the monitoring window to see when drift is detected. | [Try demo ↗](https://starzenpro.github.io/Starzenpro/#models) |
+| [Telecom Data Pipeline](https://github.com/Starzenpro/data-engineering-pipeline) | Replay a subscription load, change a fee and inspect the revenue and rejected rows. | [Try demo ↗](https://starzenpro.github.io/Starzenpro/#telecom) |
+| [Banking Data Pipeline](https://github.com/Starzenpro/nedbank-de-challenge) | Repair an orphaned account and an invalid date, then rerun the quality checks. | [Try demo ↗](https://starzenpro.github.io/Starzenpro/#banking) |
 
 ## Tools I work with
 
