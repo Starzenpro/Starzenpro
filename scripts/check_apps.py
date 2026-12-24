@@ -1,5 +1,6 @@
 """Read-only smoke tests for the public app links in the portfolio."""
 import asyncio
+from datetime import datetime, timezone
 import json
 import os
 import re
@@ -62,18 +63,33 @@ async def main():
                 except Exception as exc:
                     status = "Failed"
                     print(key, type(exc).__name__, str(exc)[:200], flush=True)
-                line = f"| [{key}]({urls[key]}) | {status} | {time.monotonic()-start:.1f}s |"
+                if status == "Failed":
+                    await asyncio.sleep(10)
+                    try:
+                        await visit(browser, urls[key], CHECKS[key])
+                        status = "Ready on retry"
+                    except Exception as exc:
+                        print(key, type(exc).__name__, str(exc)[:200], flush=True)
+                elapsed = round(time.monotonic()-start, 1)
+                line = f"| [{key}]({urls[key]}) | {status} | {elapsed:.1f}s |"
                 print(line, flush=True)
-                return line, status
+                return line, status, elapsed
 
         results = await asyncio.gather(*(check(k) for k in CHECKS))
         await browser.close()
     if "GITHUB_STEP_SUMMARY" in os.environ:
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             print("| Portfolio app | Status | Load time |\n|---|---|---|", file=f)
-            for line, _ in results:
+            for line, _, _ in results:
                 print(line, file=f)
-    if any(status == "Failed" for _, status in results):
+    report = {
+        "time_utc": datetime.now(timezone.utc).isoformat(),
+        "run_id": os.getenv("GITHUB_RUN_ID"),
+        "apps": {key: {"url": urls[key], "status": status, "seconds": elapsed}
+                 for key, (_, status, elapsed) in zip(CHECKS, results)},
+    }
+    Path("health.json").write_text(json.dumps(report, indent=2) + "\n")
+    if any(status == "Failed" for _, status, _ in results):
         raise SystemExit(1)
 
 
