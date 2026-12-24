@@ -1,3 +1,5 @@
+const servers={"cargo":"https://starzenpro-cargosense.streamlit.app/","payops":"https://starzenpro-payops.streamlit.app/","models":"https://starzenpro-ml-platform.streamlit.app/","telecom":"https://starzenpro-telecom.streamlit.app/","fraud":"https://starzenpro-fraud.streamlit.app/","banking":"https://starzenpro-spark.streamlit.app/"};
+const summaries={"cargo":"Extract a bill of lading, retrieve customs guidance and predict delays with XGBoost.","payops":"Reconcile a sample ledger, record a review decision and verify audit delivery.","models":"Classify an Iris sample and measure drift against 150 reference observations.","telecom":"Reload three feeds into PostgreSQL and verify that recurring revenue stays stable.","fraud":"Score a fictional purchase with a server-trained random forest and compare two transactions.","banking":"Run the Spark pipeline, repair two input errors and rerun the quality checks."};
 const projects={
  cargo:['CargoSense AI','Logistics','Extract shipping details, search a customs guide and check an invoice against its route average.','cargosense-ai'],
  models:['ML model operations','MLOps','Classify an Iris sample and watch what happens when the input distribution shifts.','ml-model-deployment'],
@@ -104,10 +106,10 @@ function render(){
  let id=location.hash.slice(1),a=$('app');window.scrollTo(0,0);
  if(!Object.hasOwn(projects,id)){
   document.title='Katleho King Tsilete · Engineering demos';
-  a.innerHTML='<small>AI & platform engineering</small><h1>Engineering demos</h1><p>Explore six projects in your browser. Change the inputs and inspect the results. No account or installation needed.</p><div class="grid">'+Object.entries(projects).map(([key,[name,tag,desc]],i)=>'<a class="card" href="#'+key+'"><small>0'+(i+1)+' / '+tag+'</small><h2>'+name+'</h2><p>'+desc+'</p><span>Try demo ↗</span></a>').join('')+'</div>';return
+  a.innerHTML='<small>AI & platform engineering</small><h1>Engineering demos</h1><p>Open a live Python app or try its instant browser version. Sleeping services may take a minute to start. Use sample data only.</p><div class="grid">'+Object.entries(projects).map(([key,[name,tag,desc]],i)=>'<div class="card"><small>0'+(i+1)+' / '+tag+'</small><h2>'+name+'</h2><p>'+summaries[key]+'</p><span><a href="'+servers[key]+'">Open live app ↗</a> &nbsp; · &nbsp; <a href="#'+key+'">Browser demo</a></span></div>').join('')+'</div>';return
  }
  let [name,tag,desc,repo]=projects[id];document.title=name+' · Katleho King Tsilete';
- a.innerHTML='<div class="line"><a href="./">← All demos</a><a href="https://github.com/Starzenpro/'+repo+'">Project on GitHub ↗</a></div><small>'+tag+' / Browser demo</small><h1>'+name+'</h1><p>'+desc+'</p><div class="split"><article id="control"></article><section aria-live="polite" id="results"></section></div><p class="tip">Inputs stay in this tab. Use sample data only. This browser edition runs locally in JavaScript. The linked repository contains the full application and setup instructions.</p>';
+ a.innerHTML='<div class="line"><a href="./">← All demos</a><a href="'+servers[id]+'">Open live Python app ↗</a><a href="https://github.com/Starzenpro/'+repo+'">Project on GitHub ↗</a></div><small>'+tag+' / Browser demo</small><h1>'+name+'</h1><p>'+desc+'</p><div class="split"><article id="control"></article><section aria-live="polite" id="results"></section></div><p class="tip">Inputs stay in this tab. Use sample data only. This browser edition runs locally in JavaScript. The linked repository contains the full application and setup instructions.</p>';
  demos[id]()
 }
 window.addEventListener('hashchange',render);render()
