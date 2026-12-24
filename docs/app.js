@@ -1,12 +1,12 @@
 const servers={"cargo":"https://starzenpro-cargosense.streamlit.app/","payops":"https://starzenpro-payops.streamlit.app/","models":"https://starzenpro-ml-platform.streamlit.app/","telecom":"https://starzenpro-telecom.streamlit.app/","fraud":"https://starzenpro-fraud.streamlit.app/","banking":"https://starzenpro-spark.streamlit.app/"};
-const summaries={"cargo":"Extract a bill of lading, retrieve customs guidance and predict delays with XGBoost.","payops":"Reconcile a sample ledger, record a review decision and verify audit delivery.","models":"Classify an Iris sample and measure drift against 150 reference observations.","telecom":"Reload three feeds into PostgreSQL and verify that recurring revenue stays stable.","fraud":"Score a fictional purchase with a server-trained random forest and compare two transactions.","banking":"Run the Spark pipeline, repair two input errors and rerun the quality checks."};
+const summaries={"cargo":"Extract shipment details from a bill of lading and estimate delay risk with XGBoost.","payops":"Match payments to a ledger, review an exception and inspect the audit trail.","models":"Serve an Iris prediction, then check for drift against 150 reference samples.","telecom":"Reload three PostgreSQL feeds and check that repeat imports never double-count revenue.","fraud":"Change the distance and amount of a simulated purchase to see how a random forest scores it.","banking":"Trace duplicate transactions, repair two data errors and rerun the Spark checks."};
 const projects={
  cargo:['CargoSense AI','Logistics','Extract shipping details, search a customs guide and check an invoice against its route average.','cargosense-ai'],
- models:['ML model operations','MLOps','Classify an Iris sample and watch what happens when the input distribution shifts.','ml-model-deployment'],
- telecom:['Telecom pipeline','Data engineering','Change a subscription, replay a load and inspect recurring revenue and quarantined records.','data-engineering-pipeline'],
+ models:['ML Model Deployment','MLOps','Classify an Iris sample and watch what happens when the input distribution shifts.','ml-model-deployment'],
+ telecom:['Telecom Data Pipeline','Data engineering','Change a subscription, replay a load and inspect recurring revenue and quarantined records.','data-engineering-pipeline'],
  payops:['PayOps Agent Mesh','Operations','Match a bank statement with a ledger and resolve an exception in the sample batch.','-PayOps-Agent-Mesh'],
- fraud:['Transaction risk','Machine learning','Explore how a trained random forest scores a simulated card purchase.','ai-fraud-detector'],
- banking:['Banking data quality','Platform engineering','Deduplicate transactions, join account records and repair two quality issues.','nedbank-de-challenge']
+ fraud:['AI Fraud Detector','Machine learning','Explore how a trained random forest scores a simulated card purchase.','ai-fraud-detector'],
+ banking:['Banking Data Pipeline','PySpark','Deduplicate transactions, join account records and repair two quality issues.','nedbank-de-challenge']
 };
 const $=id=>document.getElementById(id);
 function display(tag,value,detail,rows,heading='Breakdown'){
@@ -102,11 +102,45 @@ const demos={
   })
  }
 };
+function gallery(){
+ const icons={
+  cargo:'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
+  models:'M2 12h5l3-9 4 18 3-9h5',
+  telecom:'M4 20v-4m5 4v-8m6 8V8m5 12V4',
+  payops:'M3 7h18l-4-4m4 4-4 4M21 17H3l4 4m-4-4 4-4',
+  banking:'M3 7l9-5 9 5H3zM5 10v8m7-8v8m7-8v8M2 21h20',
+  fraud:'M12 2L4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6'
+ };
+ const cards=['cargo','models','telecom','payops','banking','fraud'].map(key=>{
+  const [name,tag,,repo]=projects[key];
+  return `<article class="card">
+    <div class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[key]}"/></svg><small>${tag}</small></div>
+    <h3>${name}</h3><p>${summaries[key]}</p>
+    <div class="actions">
+     <a class="live" aria-label="Open live app for ${name}" href="${servers[key]}">Live app ↗</a>
+     <a aria-label="Browser demo for ${name}" href="#${key}">Browser demo</a>
+     <a aria-label="Source code for ${name}" href="https://github.com/Starzenpro/${repo}">Code ↗</a>
+    </div>
+   </article>`
+ }).join('');
+ return `<header class="hero">
+   <h1>Katleho King Tsilete<span>.</span></h1>
+   <div class="fields"><span>AI Engineering</span> <i>•</i> <span>Platform Engineering</span> <i>•</i> <span>Data Engineering</span></div>
+   <a href="https://www.linkedin.com/company/nayabo-solutions/">Founder &amp; Principal Consultant at Nayabo Solutions ↗</a>
+  </header>
+  <div class="wrap work">
+   <h2>Selected projects</h2>
+   <p>Try a live Python app or run the browser demo instantly. Use sample data only.</p>
+   <div class="grid">${cards}</div>
+  </div>`
+}
 function render(){
  let id=location.hash.slice(1),a=$('app');window.scrollTo(0,0);
- if(!Object.hasOwn(projects,id)){
-  document.title='Katleho King Tsilete · Engineering demos';
-  a.innerHTML='<small>AI & platform engineering</small><h1>Engineering demos</h1><p>Open a live Python app or try its instant browser version. Sleeping services may take a minute to start. Use sample data only.</p><div class="grid">'+Object.entries(projects).map(([key,[name,tag,desc]],i)=>'<div class="card"><small>0'+(i+1)+' / '+tag+'</small><h2>'+name+'</h2><p>'+summaries[key]+'</p><span><a href="'+servers[key]+'">Open live app ↗</a> &nbsp; · &nbsp; <a href="#'+key+'">Browser demo</a></span></div>').join('')+'</div>';return
+ a.className=Object.hasOwn(projects,id)?'wrap demo':'';
+ if(!a.className){
+  document.title='Katleho King Tsilete · AI, Platform & Data Engineering';
+  a.innerHTML=gallery();
+  return
  }
  let [name,tag,desc,repo]=projects[id];document.title=name+' · Katleho King Tsilete';
  a.innerHTML='<div class="line"><a href="./">← All demos</a><a href="'+servers[id]+'">Open live Python app ↗</a><a href="https://github.com/Starzenpro/'+repo+'">Project on GitHub ↗</a></div><small>'+tag+' / Browser demo</small><h1>'+name+'</h1><p>'+desc+'</p><div class="split"><article id="control"></article><section aria-live="polite" id="results"></section></div><p class="tip">Inputs stay in this tab. Use sample data only. This browser edition runs locally in JavaScript. The linked repository contains the full application and setup instructions.</p>';

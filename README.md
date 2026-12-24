@@ -1,33 +1,33 @@
-# Katleho “King” Tsilete
+[![Katleho King Tsilete · AI Engineering · Platform Engineering · Data Engineering](docs/assets/profile.jpg)](https://starzenpro.github.io/Starzenpro/)
 
-**AI Engineer & Platform Engineer · Johannesburg, South Africa**
+<p align="center">
+  <a href="https://starzenpro.github.io/Starzenpro/"><strong>Explore the portfolio</strong></a> &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/in/katleho-king-tsilete-391a8b54/">LinkedIn</a> &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/company/nayabo-solutions/">Nayabo Solutions</a> &nbsp; · &nbsp;
+  <a href="mailto:tsileteking@gmail.com">Email</a>
+</p>
 
-I build AI applications and the platforms that run them. My projects cover document intelligence, model serving, data quality and cloud infrastructure across logistics, telecom and financial services.
+I’m **Katleho King Tsilete**, an AI and platform engineer based in Johannesburg, South Africa. As founder and principal consultant at **Nayabo Solutions**, I build AI applications, cloud platforms and the data pipelines behind them.
 
-At Nayabo Solutions, I’m interested in what happens after a model is trained. How do we deploy it, measure changes in its inputs and give people enough context to review a result?
+I’m especially interested in how teams catch problems after deployment. What happens when a model sees unfamiliar inputs, a pipeline processes the same file twice or an automated decision needs human review? Try those scenarios below.
 
-**[Explore all six projects ↗](https://starzenpro.github.io/Starzenpro/)** · The Python apps run on Streamlit Community Cloud. If an app is asleep, wake it or use the instant browser version in the gallery.
+## Selected projects
 
-## AI engineering
+Select a project name for its source code, setup guide and screenshots. Each live app uses sample data. The [browser demos](https://starzenpro.github.io/Starzenpro/) run locally in your tab if a server takes time to start.
 
-| Project | What to explore | Server app |
+| Project | Try it yourself | Demo |
 | --- | --- | --- |
-| [CargoSense AI](https://github.com/Starzenpro/cargosense-ai) | Extract a bill of lading, retrieve customs guidance and predict delays with XGBoost. | [Open app ↗](https://starzenpro-cargosense.streamlit.app/) |
-| [PayOps Agent Mesh](https://github.com/Starzenpro/-PayOps-Agent-Mesh) | Reconcile a sample ledger, record a review decision and verify audit delivery. | [Open app ↗](https://starzenpro-payops.streamlit.app/) |
-| [AI Fraud Detector](https://github.com/Starzenpro/ai-fraud-detector) | Score a fictional purchase with a server-trained random forest and compare two transactions. | [Open app ↗](https://starzenpro-fraud.streamlit.app/) |
+| [CargoSense AI](https://github.com/Starzenpro/cargosense-ai) | Extract shipment details and check an invoice against a route average. | [Open app ↗](https://starzenpro-cargosense.streamlit.app/) |
+| [ML Model Deployment](https://github.com/Starzenpro/ml-model-deployment) | Make a prediction, shift the input data and inspect the drift report. | [Open app ↗](https://starzenpro-ml-platform.streamlit.app/) |
+| [Telecom Data Pipeline](https://github.com/Starzenpro/data-engineering-pipeline) | Reload three feeds and check that recurring revenue stays stable. | [Open app ↗](https://starzenpro-telecom.streamlit.app/) |
+| [PayOps Agent Mesh](https://github.com/Starzenpro/-PayOps-Agent-Mesh) | Resolve a payment mismatch and trace the decision in the audit log. | [Open app ↗](https://starzenpro-payops.streamlit.app/) |
+| [Banking Data Pipeline](https://github.com/Starzenpro/nedbank-de-challenge) | Repair two flagged records and rerun the PySpark quality checks. | [Open app ↗](https://starzenpro-spark.streamlit.app/) |
+| [AI Fraud Detector](https://github.com/Starzenpro/ai-fraud-detector) | Compare random forest scores for two simulated purchases. | [Open app ↗](https://starzenpro-fraud.streamlit.app/) |
 
-## Platform and data engineering
+## Engineering toolkit
 
-| Project | What to explore | Server app |
-| --- | --- | --- |
-| [ML Model Deployment](https://github.com/Starzenpro/ml-model-deployment) | Classify an Iris sample and measure drift against 150 reference observations. | [Open app ↗](https://starzenpro-ml-platform.streamlit.app/) |
-| [Telecom Data Pipeline](https://github.com/Starzenpro/data-engineering-pipeline) | Reload three feeds into PostgreSQL and verify that recurring revenue stays stable. | [Open app ↗](https://starzenpro-telecom.streamlit.app/) |
-| [Banking Data Pipeline](https://github.com/Starzenpro/nedbank-de-challenge) | Run the Spark pipeline, repair two input errors and rerun the quality checks. | [Open app ↗](https://starzenpro-spark.streamlit.app/) |
+- **AI engineering** — Python, FastAPI, scikit-learn, XGBoost and retrieval-augmented generation
+- **Platform engineering** — Azure, AWS, Docker, Kubernetes, Terraform and GitHub Actions
+- **Data engineering** — PostgreSQL, PySpark, pandas and SQL
 
-## Tools I work with
-
-- **AI and APIs** — Python, FastAPI, scikit-learn, XGBoost and retrieval-augmented generation
-- **Platforms** — Azure, AWS, Docker, Kubernetes, Terraform and GitHub Actions
-- **Data** — PostgreSQL, Spark, pandas and SQL
-
-[LinkedIn](https://www.linkedin.com/in/katleho-king-tsilete-391a8b54/) · [Email](mailto:tsileteking@gmail.com) · [All repositories](https://github.com/Starzenpro?tab=repositories)
+[Browse all repositories](https://github.com/Starzenpro?tab=repositories) · [Latest app availability report](https://github.com/Starzenpro/Starzenpro/blob/availability/latest.json)
