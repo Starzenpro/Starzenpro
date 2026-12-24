@@ -6,23 +6,23 @@ I build AI applications and the platforms that run them. My projects cover docum
 
 At Nayabo Solutions, I’m interested in what happens after a model is trained. How do we deploy it, measure changes in its inputs and give people enough context to review a result?
 
-**[Explore all six live demos ↗](https://starzenpro.github.io/Starzenpro/)** · Runs in your browser with sample data. No sign-in required.
+**[Explore all six projects ↗](https://starzenpro.github.io/Starzenpro/)** · The Python apps run on Streamlit Community Cloud. If an app is asleep, wake it or use the instant browser version in the gallery.
 
 ## AI engineering
 
-| Project | What to explore | Live demo |
+| Project | What to explore | Server app |
 | --- | --- | --- |
-| [CargoSense AI](https://github.com/Starzenpro/cargosense-ai) | Extract a bill of lading, search the customs playbook and check an invoice against a route baseline. | [Try demo ↗](https://starzenpro.github.io/Starzenpro/#cargo) |
-| [PayOps Agent Mesh](https://github.com/Starzenpro/-PayOps-Agent-Mesh) | Reconcile sample transactions, correct a ledger entry and review the remaining exceptions. | [Try demo ↗](https://starzenpro.github.io/Starzenpro/#payops) |
-| [AI Fraud Detector](https://github.com/Starzenpro/ai-fraud-detector) | Change purchase details and compare scores from the exported random forest. | [Try demo ↗](https://starzenpro.github.io/Starzenpro/#fraud) |
+| [CargoSense AI](https://github.com/Starzenpro/cargosense-ai) | Extract a bill of lading, retrieve customs guidance and predict delays with XGBoost. | [Open app ↗](https://starzenpro-cargosense.streamlit.app/) |
+| [PayOps Agent Mesh](https://github.com/Starzenpro/-PayOps-Agent-Mesh) | Reconcile a sample ledger, record a review decision and verify audit delivery. | [Open app ↗](https://starzenpro-payops.streamlit.app/) |
+| [AI Fraud Detector](https://github.com/Starzenpro/ai-fraud-detector) | Score a fictional purchase with a server-trained random forest and compare two transactions. | [Open app ↗](https://starzenpro-fraud.streamlit.app/) |
 
 ## Platform and data engineering
 
-| Project | What to explore | Live demo |
+| Project | What to explore | Server app |
 | --- | --- | --- |
-| [ML Model Deployment](https://github.com/Starzenpro/ml-model-deployment) | Classify an Iris sample and adjust the monitoring window to see when drift is detected. | [Try demo ↗](https://starzenpro.github.io/Starzenpro/#models) |
-| [Telecom Data Pipeline](https://github.com/Starzenpro/data-engineering-pipeline) | Replay a subscription load, change a fee and inspect the revenue and rejected rows. | [Try demo ↗](https://starzenpro.github.io/Starzenpro/#telecom) |
-| [Banking Data Pipeline](https://github.com/Starzenpro/nedbank-de-challenge) | Repair an orphaned account and an invalid date, then rerun the quality checks. | [Try demo ↗](https://starzenpro.github.io/Starzenpro/#banking) |
+| [ML Model Deployment](https://github.com/Starzenpro/ml-model-deployment) | Classify an Iris sample and measure drift against 150 reference observations. | [Open app ↗](https://starzenpro-ml-platform.streamlit.app/) |
+| [Telecom Data Pipeline](https://github.com/Starzenpro/data-engineering-pipeline) | Reload three feeds into PostgreSQL and verify that recurring revenue stays stable. | [Open app ↗](https://starzenpro-telecom.streamlit.app/) |
+| [Banking Data Pipeline](https://github.com/Starzenpro/nedbank-de-challenge) | Run the Spark pipeline, repair two input errors and rerun the quality checks. | [Open app ↗](https://starzenpro-spark.streamlit.app/) |
 
 ## Tools I work with
 
