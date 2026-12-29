@@ -1,6 +1,6 @@
 {
-  "time_utc": "2026-12-29T09:43:00.629260+00:00",
-  "run_id": "52493585989",
+  "time_utc": "2026-12-29T18:07:56.555097+00:00",
+  "run_id": "52582096581",
   "apps": {
     "cargo": {
       "url": "https://starzenpro-cargosense.streamlit.app/",
@@ -15,22 +15,22 @@
     "models": {
       "url": "https://starzenpro-ml-platform.streamlit.app/",
       "status": "Ready",
-      "seconds": 6.1
+      "seconds": 6.2
     },
     "telecom": {
       "url": "https://starzenpro-telecom.streamlit.app/",
       "status": "Ready",
-      "seconds": 6.0
+      "seconds": 5.8
     },
     "fraud": {
       "url": "https://starzenpro-fraud.streamlit.app/",
       "status": "Ready",
-      "seconds": 5.9
+      "seconds": 5.8
     },
     "banking": {
       "url": "https://starzenpro-spark.streamlit.app/",
       "status": "Ready",
-      "seconds": 5.9
+      "seconds": 5.7
     }
   }
 }
